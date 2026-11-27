@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><h1>TaskFlow</h1><p>A teendőid egy helyen.</p></header>
+    <form id="task-form" novalidate autocomplete="off">
+      <div class="entry">
+        <div class="field">
+          <label for="task-title">Új feladat</label>
+          <input id="task-title" type="text" placeholder="Például: Bevásárlás" aria-describedby="input-error" disabled>
+          <p id="input-error" class="error" role="alert"></p>
+        </div>
+        <div class="priority-field">
+          <label for="task-priority">Prioritás</label>
+          <select id="task-priority" disabled>
+            <option value="low">Alacsony</option>
+            <option value="medium" selected>Közepes</option>
+            <option value="high">Magas</option>
+          </select>
+        </div>
+        <button id="add-task" type="submit" disabled>Hozzáadás</button>
+      </div>
+    </form>
+    <div id="storage-messages" role="alert">
+      <p id="corrupt-warning" class="warning" hidden></p>
+      <p id="save-error" class="error" hidden></p>
+    </div>
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Feladataim</h2>
+      <p id="task-counter" role="status" aria-live="polite" aria-atomic="true">0 / 0 feladat kész</p>
+      <p id="read-error" class="error" role="alert" hidden></p>
+      <p id="empty-state" hidden>Még nincs feladatod. Írd be az első teendődet a fenti mezőbe!</p>
+      <ul id="task-list"></ul>
+    </section>
+    <footer>A feladatok ebben a böngészőben, ezen az eszközön tárolódnak.</footer>
+  </main>
+</body>
+</html>
